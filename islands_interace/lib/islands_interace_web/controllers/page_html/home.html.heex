@@ -1,0 +1,18 @@
+<Layouts.flash_group flash={@flash} />
+
+<%= if assigns[:name] do %>
+  Game: {@name}
+<% else %>
+  <div class="max-w-md mx-auto mt-8">
+    <.form for={%{}} action={~p"/"} method="post">
+      <div class="space-y-4">
+        <div>
+          <.input type="text" name="name" label="Name" value="" required />
+        </div>
+        <div>
+          <.button type="submit">New game</.button>
+        </div>
+      </div>
+    </.form>
+  </div>
+<% end %>
